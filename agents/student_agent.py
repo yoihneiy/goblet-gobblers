@@ -491,7 +491,7 @@ class StudentAgent(Agent):
         self.nodes = 0
         self.history = {1: {}, 2: {}}
         self.killers = [[] for _ in range(MAX_DEPTH + 2)]
-        if len(self.tt) > 1_500_000:      # keep memory well below the limit
+        if len(self.tt) > 600_000:        # ~125 MB at most; a full game reaches ~300k entries
             self.tt.clear()
 
         moves = self._gen_moves(player)
